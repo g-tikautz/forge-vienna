@@ -803,6 +803,7 @@ name = "forge-meeting-agent"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "aiohttp" },
     { name = "livekit-agents" },
     { name = "livekit-plugins-mazed" },
     { name = "mcp" },
@@ -811,6 +812,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "aiohttp", specifier = "~=3.14" },
     { name = "livekit-agents", specifier = "~=1.8" },
     { name = "livekit-plugins-mazed", url = "https://percept.mazed.ai/downloads/livekit_plugins_mazed-0.1.0-py3-none-any.whl" },
     { name = "mcp", specifier = "~=2.3" },

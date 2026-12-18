@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
   PresentationIcon,
+  UsersRoundIcon,
   SettingsIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -324,6 +325,14 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleUsageClick}
             />
           ) : null}
+          <SidebarUtilityItem
+            icon={<UsersRoundIcon />}
+            label={gt`Meetings`}
+            onClick={() => {
+              closeMobileSidebar();
+              window.open("/meet", "_blank", "noopener,noreferrer");
+            }}
+          />
           <SidebarUtilityItem
             icon={<PresentationIcon />}
             label={gt`Client view`}

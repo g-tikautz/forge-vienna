@@ -12,7 +12,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";
 
-import { isGuestPage } from "../guestPage";
+import { hasGuestAccess } from "../guestPage";
 import { isLocalEnvironmentDisabled } from "../localEnvironment";
 
 import * as Runtime from "../lib/runtime";
@@ -86,7 +86,7 @@ const layerConnection = BackgroundActivityReporter.layer.pipe(
  */
 const layerForPage = Layer.unwrap(
   Effect.suspend((): Effect.Effect<typeof layerConnection> =>
-    isGuestPage()
+    hasGuestAccess(window.location.pathname)
       ? Effect.die(new Error("The guest page has no environment connection."))
       : Effect.succeed(layerConnection),
   ),
