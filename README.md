@@ -8,9 +8,7 @@
 
 ## Demo
 
-<!-- Replace this block with the product demo video (YouTube/Loom link or an uploaded .mp4). -->
-
-> 🎬 **Demo video coming soon.**
+### [▶️ Watch the demo video](./assets/forge/forge-demo.mp4)
 
 ## The problem
 
