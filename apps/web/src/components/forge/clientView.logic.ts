@@ -4,6 +4,10 @@ export interface ClientViewSearch {
   readonly project?: string | undefined;
   readonly thread?: string | undefined;
   readonly preview?: string | undefined;
+  /** Origin that serves task worktrees, e.g. the demo's `serve_nostore.py` over `~/.forge/worktrees`. */
+  readonly tasks?: string | undefined;
+  readonly livekit?: string | undefined;
+  readonly meeting?: string | undefined;
 }
 
 export interface MeetingRequest {
@@ -61,4 +65,23 @@ export function previewFrameUrl(base: string, reloadCount: number): string {
   } catch {
     return base;
   }
+}
+
+const WORKTREES_SEGMENT = "/worktrees/";
+
+/** Task worktrees live at `<home>/worktrees/<project>/<name>`; the tasks server serves `<home>/worktrees`. */
+export function taskPreviewUrl(
+  worktreePath: string | null,
+  tasksBase: string | undefined,
+): string | null {
+  if (worktreePath === null || tasksBase === undefined) return null;
+  const index = worktreePath.lastIndexOf(WORKTREES_SEGMENT);
+  if (index === -1) return null;
+  const relative = worktreePath
+    .slice(index + WORKTREES_SEGMENT.length)
+    .split("/")
+    .filter((part) => part !== "")
+    .map(encodeURIComponent)
+    .join("/");
+  return `${tasksBase.replace(/\/+$/, "")}/${relative}/`;
 }

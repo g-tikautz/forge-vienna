@@ -17,6 +17,9 @@ export const Route = createFileRoute("/client")({
     project: optionalString(raw.project),
     thread: optionalString(raw.thread),
     preview: optionalString(raw.preview),
+    tasks: optionalString(raw.tasks),
+    livekit: optionalString(raw.livekit),
+    meeting: optionalString(raw.meeting),
   }),
   component: ClientRouteView,
 });

@@ -9,9 +9,12 @@ cp -r demo/coffee-shop ../coffee-shop-live && git -C ../coffee-shop-live init -q
 # 2. Serve it without caching so the preview shows every edit.
 python3 demo/serve_nostore.py 4321 ../coffee-shop-live
 
-# 3. With the Forge dev server running, register the site and send the request.
-node apps/server/src/bin.ts project add ../coffee-shop-live
-node apps/server/src/bin.ts thread start ../coffee-shop-live "$(cat demo/sample-request.md)" --title "Order Now CTA"
+# 3. Start Forge with its own data folder, so the CLI never reaches an installed T3 Code.
+node scripts/dev-runner.ts --home-dir ~/.forge dev
+
+# 4. Register the site and send the request. Without --base-dir the CLI talks to ~/.t3/userdata.
+node apps/server/src/bin.ts project add ../coffee-shop-live --base-dir ~/.forge
+node apps/server/src/bin.ts thread start ../coffee-shop-live "$(cat demo/sample-request.md)" --title "Order Now CTA" --base-dir ~/.forge
 ```
 
 Open `/client?preview=http://127.0.0.1:4321` in Forge for the client view. Settling the thread in the
