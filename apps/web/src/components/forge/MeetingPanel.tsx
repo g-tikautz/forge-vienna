@@ -27,6 +27,9 @@ interface MeetingPeople {
 
 const NOBODY: MeetingPeople = { forgePresent: false, forgeSpeaking: false, others: [] };
 
+// Loaded on Join so the client view does not ship LiveKit to people who never call.
+const loadLiveKit = () => import("livekit-client");
+
 /** Percept-1 joins as its own participant next to the agent worker; both count as Forge. */
 function isForge(participant: RemoteParticipant) {
   return participant.isAgent || participant.identity.startsWith("percept-1");
@@ -74,7 +77,7 @@ export function MeetingPanel({ url, token }: { readonly url: string; readonly to
     setPhase("connecting");
     setError(null);
     try {
-      const { Room, RoomEvent, Track } = await import("livekit-client");
+      const { Room, RoomEvent, Track } = await loadLiveKit();
       const room = new Room();
       roomRef.current = room;
       const update = () => refresh(room);
