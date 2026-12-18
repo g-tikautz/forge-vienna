@@ -8,7 +8,7 @@
 
 ## Demo
 
-### [▶️ Watch the demo video](./assets/forge/forge-demo.mp4)
+### [▶️ Watch the demo video](https://drive.google.com/file/d/1p7OBEsOmQZd8IV7JVqEdzdUaxk23Q4cX/view?usp=sharing)
 
 ## The problem
 
