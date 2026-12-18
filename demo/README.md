@@ -1,6 +1,10 @@
 # Forge demo
 
-The coffee-shop site the agent edits during the demo, plus the sample request.
+For the invite-only call with Gregor, David and a client, follow [Host a shared meeting](../apps/meeting-agent/README.md#host-a-shared-meeting) and enable [demo mode](../apps/meeting-agent/README.md#demo-mode). Join as the client and say or type a concrete change, such as “Change Shop Now to Browse our beans.” Switch to **Developer view** or **Threads** to watch Gregor's Grok run, then return to **Client view** to see it appear on **Current site**. No preview approval is needed.
+
+The separate preview server below is only for the older client view.
+
+## Local client view
 
 ```bash
 # 1. Copy the site into its own git repo (the agent edits this copy).

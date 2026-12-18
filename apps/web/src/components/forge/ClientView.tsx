@@ -69,11 +69,13 @@ export function ClientView({ search }: { readonly search: ClientViewSearch }) {
           render={
             selected ? (
               <Link
+                target={search.meeting ? "_blank" : "_self"}
+                rel="noopener"
                 to="/$environmentId/$threadId"
                 params={{ environmentId: selected.environmentId, threadId: selected.id }}
               />
             ) : (
-              <Link to="/" />
+              <Link to="/" target={search.meeting ? "_blank" : "_self"} rel="noopener" />
             )
           }
         >

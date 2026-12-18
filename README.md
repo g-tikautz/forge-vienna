@@ -6,16 +6,17 @@
 
 <p align="center">Talk through a change with your client. Watch coding agents build it before the call ends.</p>
 
-Forge joins your client call as an AI participant. It listens, sees the shared screen, and turns every agreed change into a task. Each task starts a coding agent right away, several in parallel. The client follows along in their own view, with the meeting summary, each task's status, and a live preview of the site. When the developer approves a change, it is ready to ship.
-
 Forge is a hackathon project built on [T3 Code](https://github.com/pingdotgg/t3code). It is an unofficial fork, not affiliated with or endorsed by T3 Tools, Inc.
+
+## The problem
+
+Clients explain changes on calls, but the context often gets lost between the screen share, the ticket and the person doing the work. The client has to wait for another round of screenshots or another meeting to find out whether the team understood the request.
 
 ## How it works
 
-1. **The meeting agent** (`apps/meeting-agent`) is a Python agent built on [Mazed Percept-1](https://percept.mazed.ai) and [LiveKit](https://livekit.io). It joins the call, hears the conversation, and sees screen shares.
-2. When the client asks for a change, the agent calls its `create_task` tool. That starts a Forge thread with a coding agent, in the same format as [demo/sample-request.md](./demo/sample-request.md).
-3. **The developer view** is the Forge app. Each task is a normal thread with its diff, terminal, and approval controls.
-4. **The client view** (`/client`) shows the meeting summary, task status (Queued, Working, Ready for review, Approved), and a live preview that reloads as agents finish.
+1. **Talk through the change.** In the shared call, [Mazed Percept-1](https://percept.mazed.ai) listens to the client and can see their shared screen over [LiveKit](https://livekit.io). It turns explicit requests into structured tasks. A developer can turn the assistant off at any time, and the client can also type a request.
+2. **Follow the work.** Developers see the assistant log and how each request becomes a coding thread. Agents work in separate Git worktrees. The client sees the site and request status without needing workspace access.
+3. **See the result in the call.** Normally a developer shares an exact preview and the client signs it off. In demo mode, new requests go straight to Gregor's configured Grok model and successful changes appear automatically on the meeting's demo page. Judges can switch to read-only Developer view and Threads while staying signed in as Client. The demo updates the meeting page only; it does not merge or deploy the source site.
 
 ## Run it
 
@@ -29,20 +30,7 @@ node scripts/dev-runner.ts --home-dir ~/.forge dev
 
 Open the pairing URL it prints.
 
-### Meeting agent
-
-```bash
-cd apps/meeting-agent
-cp .env.example .env.local   # Mazed key, LiveKit Cloud credentials, Forge MCP URL and token
-uv run agent.py dev          # or deploy it: lk agent create (see apps/meeting-agent/README.md)
-uv run meeting.py            # prints client and developer invite links
-```
-
-Each invite link opens the client view with the call built in. Join, then share your screen.
-
-### Demo site
-
-See [demo/README.md](./demo/README.md) for the coffee-shop site the agents edit during the demo.
+To start the shared call, follow [Host a shared meeting](./apps/meeting-agent/README.md#host-a-shared-meeting) for LiveKit, Mazed, the separate developer and client invites, and demo mode. [The coffee-shop demo](./demo/README.md) provides a sample site and request.
 
 ## License
 
