@@ -16,8 +16,11 @@ import {
   clientTaskStatus,
   parseMeetingRequest,
   previewFrameUrl,
+  taskPreviewUrl,
 } from "./clientView.logic";
 import { ForgeWordmark } from "./ForgeMark";
+import { MeetingPanel } from "./MeetingPanel";
+import { MeetingSummary } from "./MeetingSummary";
 
 const DEFAULT_PREVIEW_URL = "http://127.0.0.1:4321";
 
@@ -79,6 +82,9 @@ export function ClientView({ search }: { readonly search: ClientViewSearch }) {
       </header>
       <main className="grid min-h-0 flex-1 grid-rows-[auto_minmax(420px,1fr)] gap-4 overflow-y-auto p-4 lg:grid-cols-[minmax(320px,420px)_1fr] lg:grid-rows-1 lg:overflow-hidden">
         <section className="flex min-h-0 flex-col gap-4 lg:overflow-y-auto">
+          {search.livekit && search.meeting ? (
+            <MeetingPanel url={search.livekit} token={search.meeting} />
+          ) : null}
           {selected && status ? (
             <RequestCard shell={selected} status={status} />
           ) : (
@@ -89,9 +95,11 @@ export function ClientView({ search }: { readonly search: ClientViewSearch }) {
           {threads.length > 1 ? (
             <RequestList threads={threads} selectedId={selected?.id ?? null} />
           ) : null}
+          <MeetingSummary threads={threads} />
         </section>
         <PreviewPanel
           url={search.preview ?? DEFAULT_PREVIEW_URL}
+          taskUrl={selected ? taskPreviewUrl(selected.worktreePath, search.tasks) : null}
           watchKey={
             selected && status
               ? `${threadKey({ environmentId: selected.environmentId, threadId: selected.id })}:${status}`
@@ -258,13 +266,18 @@ function RequestList({
 }
 
 function PreviewPanel({
-  url,
+  url: liveUrl,
+  taskUrl,
   watchKey,
 }: {
   readonly url: string;
+  /** The selected task's own worktree, before it is merged into the live site. */
+  readonly taskUrl: string | null;
   readonly watchKey: string | null;
 }) {
   const gt = useGT();
+  const [showLive, setShowLive] = useState(false);
+  const url = taskUrl !== null && !showLive ? taskUrl : liveUrl;
   const [reloadCount, setReloadCount] = useState(0);
   const [seenWatchKey, setSeenWatchKey] = useState(watchKey);
   if (seenWatchKey !== watchKey) {
@@ -276,6 +289,24 @@ function PreviewPanel({
     <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
       <div className="flex h-11 shrink-0 items-center gap-2 border-b px-3">
         <span className="text-sm font-medium">{gt`Live preview`}</span>
+        {taskUrl !== null ? (
+          <div className="flex items-center gap-0.5 rounded-lg border p-0.5">
+            <Button
+              variant={showLive ? "ghost" : "secondary"}
+              size="xs"
+              onClick={() => setShowLive(false)}
+            >
+              {gt`This change`}
+            </Button>
+            <Button
+              variant={showLive ? "secondary" : "ghost"}
+              size="xs"
+              onClick={() => setShowLive(true)}
+            >
+              {gt`Live site`}
+            </Button>
+          </div>
+        ) : null}
         <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">{url}</span>
         <div className="ml-auto flex items-center gap-1">
           <Button

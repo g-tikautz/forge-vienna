@@ -756,9 +756,46 @@ const mcpUrlCommand = Command.make("url", {
   ),
 );
 
+const mcpTokenCommand = Command.make("token", {
+  ...projectLocationFlags,
+  label: Flag.String("label").pipe(
+    Flag.withDescription("Name shown in Settings → Sharing & access, where you can revoke it."),
+    Flag.withDefault("bot"),
+  ),
+}).pipe(
+  Command.withDescription(
+    "Issue a 30-day full-access MCP token for a headless bot that cannot sign in with OAuth, such as a hosted meeting agent.",
+  ),
+  Command.withHandler(
+    Effect.fn("cli.mcp.token")(function* (flags) {
+      const config = yield* resolveCliAuthConfig(flags, yield* GlobalFlag.LogLevel, {
+        quietLogs: true,
+      });
+      const issued = yield* Effect.gen(function* () {
+        const auth = yield* EnvironmentAuth.EnvironmentAuth;
+        return yield* auth.issueMcpClientSession({
+          label: flags.label,
+          access: "full-access",
+          peerLink: false,
+          client: { deviceType: "bot" },
+        });
+      }).pipe(
+        Effect.provide(
+          EnvironmentAuth.layerRuntime.pipe(Layer.provide(ServerConfig.layer(config))),
+        ),
+        Effect.mapError(
+          (cause) =>
+            new CliError.UserError({ cause, userMessage: "Could not issue an MCP token." }),
+        ),
+      );
+      yield* Console.log(issued.token);
+    }),
+  ),
+);
+
 export const mcpCommand = Command.make("mcp").pipe(
   Command.withDescription("Connect outside agents to this environment over MCP."),
-  Command.withSubcommands([mcpUrlCommand]),
+  Command.withSubcommands([mcpUrlCommand, mcpTokenCommand]),
 );
 
 const connectStatusCommand = Command.make("status", {
